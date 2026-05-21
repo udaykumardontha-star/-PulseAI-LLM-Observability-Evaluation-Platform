@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pulseai-sdk"
+version = "0.1.0"
+description = "Python SDK for PulseAI LLM tracing."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "PulseAI Contributors" }]
+dependencies = ["httpx>=0.27.0"]
+keywords = ["llm", "observability", "tracing", "evaluation", "prompt"]
+
+[project.urls]
+Homepage = "https://github.com/pulseai/pulseai"
+Repository = "https://github.com/pulseai/pulseai"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pulseai"]

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install API
+        working-directory: apps/api
+        run: pip install .[dev]
+      - name: Lint API
+        working-directory: apps/api
+        run: ruff check app scripts
+
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install SDK
+        working-directory: sdk
+        run: pip install . build
+      - name: Build SDK wheel
+        working-directory: sdk
+        run: python -m build
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install web dependencies
+        working-directory: apps/web
+        run: npm install
+      - name: Build web
+        working-directory: apps/web
+        run: npm run build
